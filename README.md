@@ -29,6 +29,29 @@ Run `npx pod-install` after installing the npm package.
 ### Configure for Android
 
 
+## Troubleshooting
+
+### Error: Cannot find native module 'ExpoIsZoomed'
+
+This module contains native iOS/Android code and is **not available in Expo Go**.
+
+Use a development build instead:
+
+```bash
+npx expo prebuild
+npx expo run:ios
+# or
+npx expo run:android
+```
+
+If your app is bare React Native, ensure you run:
+
+```bash
+npx pod-install
+```
+
+Then fully rebuild the app after installing/updating the package.
+
 
 # Contributing
 
