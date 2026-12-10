@@ -3,6 +3,7 @@ package expo.modules.iszoomed
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import android.os.Build
+import android.util.DisplayMetrics
 
 class ExpoIsZoomedModule : Module() {
   override fun definition() = ModuleDefinition {
@@ -10,6 +11,10 @@ class ExpoIsZoomedModule : Module() {
 
     Function("isZoomedDisplay") {
       false
+    }
+
+    Function("displayZoomFactor") {
+      readDisplayZoomFactor()
     }
 
     Function("getDeviceModel") {
@@ -24,5 +29,15 @@ class ExpoIsZoomedModule : Module() {
         else -> "$manufacturer $model"
       }
     }
+  }
+
+  private fun readDisplayZoomFactor(): Double {
+    val current = appContext.reactContext?.resources?.displayMetrics?.densityDpi ?: return 1.0
+    val stable = DisplayMetrics.DENSITY_DEVICE_STABLE
+    if (current <= 0 || stable <= 0) {
+      return 1.0
+    }
+    val factor = current.toDouble() / stable.toDouble()
+    return if (factor > 1.0) factor else 1.0
   }
 }

@@ -2,6 +2,7 @@ import { requireOptionalNativeModule } from 'expo-modules-core';
 
 type ExpoIsZoomedNativeModule = {
   isZoomedDisplay: () => boolean;
+  displayZoomFactor: () => number;
   getDeviceModel: () => string;
 };
 
@@ -19,6 +20,13 @@ const ExpoIsZoomedModule: ExpoIsZoomedNativeModule = {
   isZoomedDisplay() {
     if (!nativeModule) unavailableModuleError('isZoomedDisplay');
     return nativeModule.isZoomedDisplay();
+  },
+  displayZoomFactor() {
+    if (!nativeModule || typeof nativeModule.displayZoomFactor !== 'function') {
+      return 1;
+    }
+    const factor = nativeModule.displayZoomFactor();
+    return factor > 1 ? factor : 1;
   },
   getDeviceModel() {
     if (!nativeModule) unavailableModuleError('getDeviceModel');

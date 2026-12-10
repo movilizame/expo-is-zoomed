@@ -86,6 +86,15 @@ public class ExpoIsZoomedModule: Module {
       return isZoomed
     }
 
+    Function("displayZoomFactor") {
+      let scale = UIScreen.main.scale
+      if scale <= 0 {
+        return 1.0
+      }
+      let factor = UIScreen.main.nativeScale / scale
+      return factor > 1 ? factor : 1.0
+    }
+
     Function("getDeviceModel") {
       var systemInfo = utsname()
       uname(&systemInfo)
